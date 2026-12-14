@@ -1,0 +1,36 @@
+# Gridshift — Next.js and Prisma Postgres
+Branch: feat/next-prisma-postgres from 398da6bc50bb81b69ce254684e519dda81f6a956. Delivery: feature-branch-chain; local slices only (~4,000 authored additions + deletions, excluding generated files).
+Runners: existing backend Jest/Supertest, then Next.js typecheck, lint, build and HTTP contract tests with isolated PostgreSQL. No production access.
+
+## Specs
+- S1. "creas una nueva rama para no tocar la estable?" Keep main unchanged. No publishing, merging, or remote access.
+- S2. "quiero migrar el backend de nestjs a next.js + psirma" / "si, quiero con prisma postgres." Use the existing Next.js App Router and add server-only Prisma ORM with Prisma Postgres, preserving PostgreSQL records, IDs, relationships, hashes and history. Inspect the real schema only on an authorized copy; never reset it.
+- S3. "mas todos los demas que me pasaste" Characterize current contracts; retain JWT, bcrypt, active account and administrator checks; protect payments. Validate HTTP inputs with Zod.
+- S4. Keep plan counts and transactional price propagation by old amount without rewriting historical payments. Preserve client filtering, pagination, debt counts and deletion effects.
+- S5. Preserve grouped weekly slots, membership, collision rules and serialized times.
+- S6. Preserve debt summaries, detail filters, pagination, surcharges and settlement. Replace the in-process scheduler with authenticated, duplicate-safe Vercel Cron. Check duplicates before applying uniqueness. Verify repeated runs and calendar boundaries.
+- S7. "quiero tener todo en vercel y listo." Keep React Query, Axios and existing UI, route traffic to same-origin /api. Compare old and new behavior before retiring NestJS and TypeORM. Document deployment, database migration and rollback. No remote deployment or cutover under current authorization.
+
+## Tasks
+- T1 S1 | inline, Git and setup | verified: feat/next-prisma-postgres, main at 398da6b, 12-task log read back; mirror blocked | Create branch and record scope.
+- T2 S3–S6 | inline, one baseline contract suite | 12 passing | Characterize Nest over HTTP using isolated fixtures.
+- T3 S2 | inline, schema prerequisite | pending | Map schema, configure Prisma, baseline and check migrations.
+- T4 S3 | inline, shared auth prerequisite | pending | Auth, role checks, errors and validation.
+- T5 S4 | parallel unit, plans surface | pending | Plans and price propagation.
+- T6 S4 | parallel unit, clients surface | pending | Clients and debts.
+- T7 S5 | parallel unit, appointments surface | pending | Weekly groups.
+- T8 S6 | parallel unit, payments surface | pending | Dashboard and settlement.
+- T9 S6 | inline, depends on payments | pending | Secure scheduled billing.
+- T10 S7 | inline, shared integration | pending | Connect web client.
+- T11 S2–S7 | inline integration, independent high-risk verification | pending | Compare behavior, check build, then remove legacy runtime.
+- T12 S7 | inline, documentation | pending | Document deployment, recovery, preview and cutover gates.
+
+## Log
+- L1. "quiero migrar el backend de nestjs a next.js + psirma para que viva todo en un mismo repositorio, me recomendas hacerlo todo de 0 o migrarlo? analiza el repositorio completo y brindame una solucion sin tocar codigo."
+- L2. 2026-12-14: "si te autorizo, pero no me entendiste, quiero migrarlo para no subir el backend a railway y el frontend a vercel, quiero tener todo en vercel y listo."
+- L3. 2026-12-14: "porque neon? si en vercel se puede desplegar postgres?"
+- L4. 2026-12-14: "si, quiero con prisma postgres. cuando establezcas ese cambio mas todos los demas que me pasaste, empezamos con la implementacion, creas una nueva rama para no tocar la estable?"
+- L5. 2026-12-14: "Implement the plan."
+- L6. Local branch verified; clean starting point. Existing backend sources alone total 1,719 lines. Review mode on globally. Engram mirror pending: unknown_project.
+- L7. 2026-12-14: "ok, vamos con la primera." Tracker: feat/next-prisma-postgres; child branches will build on their immediate predecessor. No remote PR or merge. Slice 01 = T1–T2; 02 = T3; 03 = T4; 04–09 = T5–T10 respectively; 10 = T11; 11 = T12.
+- L8. T2 feat/gridshift-01-contracts: npm test -- --runInBand --no-cache initially failed on unresolved src alias. After Jest mapping and repository fixtures: 1 cron test + 11 npm run test:e2e -- --runInBand --no-cache cases passed. Characterization only, no production behavior changes. Database effects still require integration checks. Risk: none.
