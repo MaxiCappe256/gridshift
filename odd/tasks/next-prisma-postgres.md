@@ -12,9 +12,9 @@ Runners: existing backend Jest/Supertest, then Next.js typecheck, lint, build an
 - S7. "quiero tener todo en vercel y listo." Keep React Query, Axios and existing UI, route traffic to same-origin /api. Compare old and new behavior before retiring NestJS and TypeORM. Document deployment, database migration and rollback. No remote deployment or cutover under current authorization.
 
 ## Tasks
-- T1 S1 | inline, Git and setup | verified: feat/next-prisma-postgres, main at 398da6b, 12-task log read back; mirror blocked | Create branch and record scope.
-- T2 S3–S6 | inline, one baseline contract suite | 12 passing | Characterize Nest over HTTP using isolated fixtures.
-- T3 S2 | inline, schema prerequisite | pending | Map schema, configure Prisma, baseline and check migrations.
+- T1 S1 | inline, Git and setup | 459da3e verified: feat/next-prisma-postgres, main at 398da6b, 12-task log read back; mirror blocked | Create branch and record scope.
+- T2 S3–S6 | inline, one baseline contract suite | 459da3e, 12 passing | Characterize Nest over HTTP using isolated fixtures.
+- T3 S2 | inline, schema prerequisite | local checks and independent verification passed | Map schema, configure Prisma, baseline and check migrations.
 - T4 S3 | inline, shared auth prerequisite | pending | Auth, role checks, errors and validation.
 - T5 S4 | parallel unit, plans surface | pending | Plans and price propagation.
 - T6 S4 | parallel unit, clients surface | pending | Clients and debts.
@@ -34,3 +34,6 @@ Runners: existing backend Jest/Supertest, then Next.js typecheck, lint, build an
 - L6. Local branch verified; clean starting point. Existing backend sources alone total 1,719 lines. Review mode on globally. Engram mirror pending: unknown_project.
 - L7. 2026-12-14: "ok, vamos con la primera." Tracker: feat/next-prisma-postgres; child branches will build on their immediate predecessor. No remote PR or merge. Slice 01 = T1–T2; 02 = T3; 03 = T4; 04–09 = T5–T10 respectively; 10 = T11; 11 = T12.
 - L8. T2 feat/gridshift-01-contracts: npm test -- --runInBand --no-cache initially failed on unresolved src alias. After Jest mapping and repository fixtures: 1 cron test + 11 npm run test:e2e -- --runInBand --no-cache cases passed. Characterization only, no production behavior changes. Database effects still require integration checks. Risk: none.
+- L9. 459da3e: 349 authored changes, medium under_budget. T3 feat/gridshift-02-prisma: TypeORM metadata confirms appointment_clients_clients(appointmentId,clientsId), client FK NO ACTION. Database test failed with missing migrations, then passed in PGlite; Prisma validate/generate, TypeScript and targeted ESLint clean. No external database. Risk: items 1 and 5 (schema baseline and dependencies).
+- L10. T3: isolated verification passed for custom catalogs, hashes, payment history, rejected writes and IDs. Parent reran node tests/schema.test.mjs successfully. Existing production database adoption remains gated on an authorized copy. Scratch removed.
+- L11. 2026-12-14: "2" interrupted, then "1". Review of 459da3e granted, approved and acknowledged. Non-blocking R3-001/R3-002: in T8 verify filtered pagination with two matching and one nonmatching debtor, and verify the actual persisted payment ID, status and date from a fresh read.
