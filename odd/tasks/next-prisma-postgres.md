@@ -14,8 +14,8 @@ Runners: existing backend Jest/Supertest, then Next.js typecheck, lint, build an
 ## Tasks
 - T1 S1 | inline, Git and setup | 459da3e verified: feat/next-prisma-postgres, main at 398da6b, 12-task log read back; mirror blocked | Create branch and record scope.
 - T2 S3–S6 | inline, one baseline contract suite | 459da3e, 12 passing | Characterize Nest over HTTP using isolated fixtures.
-- T3 S2 | inline, schema prerequisite | local checks and independent verification passed | Map schema, configure Prisma, baseline and check migrations.
-- T4 S3 | inline, shared auth prerequisite | pending | Auth, role checks, errors and validation.
+- T3 S2 | inline, schema prerequisite | a4e4536, local checks and independent verification passed | Map schema, configure Prisma, baseline and check migrations.
+- T4 S3 | inline, shared auth prerequisite | 6 auth tests and independent verification passed | Auth, role checks, errors and validation.
 - T5 S4 | parallel unit, plans surface | pending | Plans and price propagation.
 - T6 S4 | parallel unit, clients surface | pending | Clients and debts.
 - T7 S5 | parallel unit, appointments surface | pending | Weekly groups.
@@ -37,3 +37,5 @@ Runners: existing backend Jest/Supertest, then Next.js typecheck, lint, build an
 - L9. 459da3e: 349 authored changes, medium under_budget. T3 feat/gridshift-02-prisma: TypeORM metadata confirms appointment_clients_clients(appointmentId,clientsId), client FK NO ACTION. Database test failed with missing migrations, then passed in PGlite; Prisma validate/generate, TypeScript and targeted ESLint clean. No external database. Risk: items 1 and 5 (schema baseline and dependencies).
 - L10. T3: isolated verification passed for custom catalogs, hashes, payment history, rejected writes and IDs. Parent reran node tests/schema.test.mjs successfully. Existing production database adoption remains gated on an authorized copy. Scratch removed.
 - L11. 2026-12-14: "2" interrupted, then "1". Review of 459da3e granted, approved and acknowledged. Non-blocking R3-001/R3-002: in T8 verify filtered pagination with two matching and one nonmatching debtor, and verify the actual persisted payment ID, status and date from a fresh read.
+- L12. 2026-12-14: "1". a4e4536 reviewed (escalated data risk, medium consent), approved and acknowledged. 286 non-lockfile changes; 635 cumulative. Follow-ups: T12 include devDependencies when generating; T6 test blocked client deletion; T5 test existing plan catalog. T4 feat/gridshift-03-auth: npm run test:api RED (missing handler), then 6/6 passed with loopback PostgreSQL and Prisma. Schema test, tsc and targeted ESLint passed. Risk: items 2 and 5 (authentication, dependencies).
+- L13. T4 verification: independent isolated probes passed; rejected login, inactive accounts and revoked roles preserved all tables. Kept sequential snapshots and denied-callback assertions in tests; 6/6, typecheck and targeted lint passed again. No full build or external database yet.

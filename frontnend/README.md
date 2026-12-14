@@ -1,4 +1,23 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Gridshift
+
+## Local authentication API
+
+Install with `npm ci` including development dependencies for Prisma generation.
+Set server-only `JWT_SECRET` (a high-entropy secret), `DATABASE_URL` (direct)
+and `DATABASE_URL_POOLED` (application pool). Never expose these through
+`NEXT_PUBLIC_*`. The local database must already have the schema and a test
+account with a bcrypt password. Do not apply the baseline to an existing database.
+
+`POST /api/auth/login` accepts JSON with `email` and `password`. A successful
+response (201) contains the user profile and a one-day bearer token. Invalid
+input returns 400; rejected credentials and inactive accounts return 401.
+Administrative handlers must use `withAdmin` to check the current account
+and roles, not trust a role stored by the browser. The existing Axios client
+still targets the legacy API until integration.
+
+Run `npm run test:api` for route tests using a temporary in-memory PostgreSQL
+instance on loopback. Run `npm run test:db` to check migrations separately.
+Neither requires a deployed database or real credentials.
 
 ## Getting Started
 
