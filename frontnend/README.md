@@ -19,6 +19,36 @@ Run `npm run test:api` for route tests using a temporary in-memory PostgreSQL
 instance on loopback. Run `npm run test:db` to check migrations separately.
 Neither requires a deployed database or real credentials.
 
+## Deployment and data cutover
+
+This branch is not a production migration. Provision Prisma Postgres through
+Vercel and attach it to the Next.js project rooted at `frontnend/`. Keep
+`JWT_SECRET`, `CRON_SECRET`, `DATABASE_URL` and `DATABASE_URL_POOLED`
+server-only. Use the direct database URL for migrations and the pooled URL for
+application requests. Build with development dependencies so `prisma generate`
+can run; do not use production-only `npm ci --omit=dev` with the current
+`postinstall` script.
+
+Before any cutover, back up the existing PostgreSQL database and restore it
+into an isolated database. Compare its actual tables, enum, defaults, indexes,
+foreign keys, sequences and rows with the Prisma schema. The committed
+`0_init` migration is for an **empty database**; never apply it directly to
+the existing database. Baseline the restored existing schema only after
+comparison, then test any required additive migrations on that copy. Inspect
+and reconcile duplicate monthly charges before adding a uniqueness constraint.
+The current application enforces idempotency only through the cron's
+transaction-scoped table lock and existing-record check.
+
+Compare old and new HTTP responses and database effects against the isolated
+copy. Test real PostgreSQL concurrency separately from PGlite. Configure the
+Vercel project root as `frontnend/`, test a preview deployment and its Cron
+authorization, then disable the Nest scheduler **before** enabling Vercel Cron.
+Never let both schedulers bill the same month. Switch traffic only after the
+preview, data checks and a documented rollback point pass. Keep the old
+database backup and deployment available until the new system is observed
+through a complete billing cycle. No deployment or data migration is implied
+by this branch.
+
 ## Getting Started
 
 First, run the development server:
