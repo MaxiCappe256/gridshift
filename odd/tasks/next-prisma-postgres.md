@@ -17,9 +17,9 @@ Runners: existing backend Jest/Supertest, then Next.js typecheck, lint, build an
 - T3 S2 | inline, schema prerequisite | a4e4536, local checks and independent verification passed | Map schema, configure Prisma, baseline and check migrations.
 - T4 S3 | inline, shared auth prerequisite | 78f7cfb, 6 auth tests and independent verification passed | Auth, role checks, errors and validation.
 - T5 S4 | parallel unit, plans surface | 6770d18 approved | Plans and price propagation.
-- T6 S4 | parallel unit, clients surface | verified, review pending | Clients and debts.
-- T7 S5 | parallel unit, appointments surface | pending | Weekly groups.
-- T8 S6 | parallel unit, payments surface | pending | Dashboard and settlement.
+- T6 S4 | parallel unit, clients surface | d282218 approved | Clients and debts.
+- T7 S5 | parallel unit, appointments surface | verified, review pending | Weekly groups.
+- T8 S6 | parallel unit, payments surface | verified, commit pending | Dashboard and settlement.
 - T9 S6 | inline, depends on payments | pending | Secure scheduled billing.
 - T10 S7 | inline, shared integration | pending | Connect web client.
 - T11 S2–S7 | inline integration, independent high-risk verification | pending | Compare behavior, check build, then remove legacy runtime.
@@ -44,3 +44,5 @@ Runners: existing backend Jest/Supertest, then Next.js typecheck, lint, build an
 - L16. T5/T6: both RED missing routes then 7 plan and 6 client cases passed. Fixed groupBy inference and test typing. Combined 19 API tests, schema test, tsc and scoped ESLint passed. Independent verification confirmed rejected requests preserve all tables and forced failures roll back writes. True concurrent sessions untested. T5 risk 1,4; T6 risk 1. T6 stays outside T5 commit.
 - L17. 2026-12-15: "1". T5 6770d18, 320 changes (1,280 cumulative), high data risk, review granted/approved and acknowledged. Follow-ups: concurrent reads may see mixed catalog/count snapshots; test simultaneous updates and unchanged price with matching clients. T6 isolated on feat/gridshift-05-clients.
 - L18. T6 verification complete: 6 client cases and independent probes passed. Membership unlink and cascade rollback tested in isolation. Risk: item 1.
+- L19. 2026-12-15: "1". T6 d282218, 310 changes (1590 cumulative), high data risk. Review granted, approved and acknowledged. Non-blocking advisories: concurrent delete during update may yield 500 instead of 404; make linked-deletion test self-contained. Starting T7 and T8.
+- L20. T7/T8 RED missing routes, GREEN 7 tests each. API 33/33, schema, typecheck, lint and independent checks passed, parent rechecked appointments. Independent probes verified rollback, revoked access and same-month debt identity. T7 risk 1,4 schedule writes serialized. T8 risk 1,2,4: protected settlement. PGlite tests use one connection due to multiplexing limits, not real multi-session proof. Business clock defaults to America/Argentina/Buenos_Aires, configurable via BUSINESS_TIME_ZONE.
