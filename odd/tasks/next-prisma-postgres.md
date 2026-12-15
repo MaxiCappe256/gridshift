@@ -15,9 +15,9 @@ Runners: existing backend Jest/Supertest, then Next.js typecheck, lint, build an
 - T1 S1 | inline, Git and setup | 459da3e verified: feat/next-prisma-postgres, main at 398da6b, 12-task log read back; mirror blocked | Create branch and record scope.
 - T2 S3–S6 | inline, one baseline contract suite | 459da3e, 12 passing | Characterize Nest over HTTP using isolated fixtures.
 - T3 S2 | inline, schema prerequisite | a4e4536, local checks and independent verification passed | Map schema, configure Prisma, baseline and check migrations.
-- T4 S3 | inline, shared auth prerequisite | 6 auth tests and independent verification passed | Auth, role checks, errors and validation.
-- T5 S4 | parallel unit, plans surface | pending | Plans and price propagation.
-- T6 S4 | parallel unit, clients surface | pending | Clients and debts.
+- T4 S3 | inline, shared auth prerequisite | 78f7cfb, 6 auth tests and independent verification passed | Auth, role checks, errors and validation.
+- T5 S4 | parallel unit, plans surface | verified, review pending | Plans and price propagation.
+- T6 S4 | parallel unit, clients surface | verified, commit pending | Clients and debts.
 - T7 S5 | parallel unit, appointments surface | pending | Weekly groups.
 - T8 S6 | parallel unit, payments surface | pending | Dashboard and settlement.
 - T9 S6 | inline, depends on payments | pending | Secure scheduled billing.
@@ -39,3 +39,6 @@ Runners: existing backend Jest/Supertest, then Next.js typecheck, lint, build an
 - L11. 2026-12-14: "2" interrupted, then "1". Review of 459da3e granted, approved and acknowledged. Non-blocking R3-001/R3-002: in T8 verify filtered pagination with two matching and one nonmatching debtor, and verify the actual persisted payment ID, status and date from a fresh read.
 - L12. 2026-12-14: "1". a4e4536 reviewed (escalated data risk, medium consent), approved and acknowledged. 286 non-lockfile changes; 635 cumulative. Follow-ups: T12 include devDependencies when generating; T6 test blocked client deletion; T5 test existing plan catalog. T4 feat/gridshift-03-auth: npm run test:api RED (missing handler), then 6/6 passed with loopback PostgreSQL and Prisma. Schema test, tsc and targeted ESLint passed. Risk: items 2 and 5 (authentication, dependencies).
 - L13. T4 verification: independent isolated probes passed; rejected login, inactive accounts and revoked roles preserved all tables. Kept sequential snapshots and denied-callback assertions in tests; 6/6, typecheck and targeted lint passed again. No full build or external database yet.
+- L14. 2026-12-14: "1". T4 high-risk review granted, four lenses approved and acknowledged. 325 non-lockfile changes, 960 cumulative. Non-blocking follow-ups: server-side diagnostics, separate revocation account, assert denied callbacks on invalid tokens. Created feat/gridshift-04-plans. T5–T8 writer model gpt-6.1-luna unavailable; prior substitution only covered exploration.
+- L15. 2026-12-15: "si" — gpt-6.1-sol authorized for remaining migration workers. T5/T6 and T7/T8 are paired independent domain units with disjoint code and tests, parent owns all Git actions.
+- L16. T5/T6: both RED missing routes then 7 plan and 6 client cases passed. Fixed groupBy inference and test typing. Combined 19 API tests, schema test, tsc and scoped ESLint passed. Independent verification confirmed rejected requests preserve all tables and forced failures roll back writes. True concurrent sessions untested. T5 risk 1,4; T6 risk 1. T6 stays outside T5 commit.
