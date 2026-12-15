@@ -19,8 +19,8 @@ Runners: existing backend Jest/Supertest, then Next.js typecheck, lint, build an
 - T5 S4 | parallel unit, plans surface | 6770d18 approved | Plans and price propagation.
 - T6 S4 | parallel unit, clients surface | d282218 approved | Clients and debts.
 - T7 S5 | parallel unit, appointments surface | 09c64c1 + d79c7a2 reviewed and approved | Weekly groups.
-- T8 S6 | parallel unit, payments surface | verified, commit pending | Dashboard and settlement.
-- T9 S6 | inline, depends on payments | pending | Secure scheduled billing.
+- T8 S6 | parallel unit, payments surface | d4e1cfa reviewed and approved | Dashboard and settlement.
+- T9 S6 | inline, depends on payments | 37 API tests passed; review pending | Secure scheduled billing.
 - T10 S7 | inline, shared integration | pending | Connect web client.
 - T11 S2–S7 | inline integration, independent high-risk verification | pending | Compare behavior, check build, then remove legacy runtime.
 - T12 S7 | inline, documentation | pending | Document deployment, recovery, preview and cutover gates.
@@ -47,3 +47,5 @@ Runners: existing backend Jest/Supertest, then Next.js typecheck, lint, build an
 - L19. 2026-12-15: "1". T6 d282218, 310 changes (1590 cumulative), high data risk. Review granted, approved and acknowledged. Non-blocking advisories: concurrent delete during update may yield 500 instead of 404; make linked-deletion test self-contained. Starting T7 and T8.
 - L20. T7/T8 RED missing routes, GREEN 7 tests each. API 33/33, schema, typecheck, lint and independent checks passed, parent rechecked appointments. Independent probes verified rollback, revoked access and same-month debt identity. T7 risk 1,4 schedule writes serialized. T8 risk 1,2,4: protected settlement. PGlite tests use one connection due to multiplexing limits, not real multi-session proof. Business clock defaults to America/Argentina/Buenos_Aires, configurable via BUSINESS_TIME_ZONE.
 - L21. T7 review identified zero/blank member IDs silently bypassing membership changes. RED reproduced 200 instead of 400; d79c7a2 rejects invalid IDs and proves no partial move. Targeted validation approved and acknowledged. T8 API suite 33/33, typecheck, lint and independent verification passed; no production data used.
+- L22. d4e1cfa moved protected dashboard/settlement to Next.js; 33 API tests, typecheck and lint passed; risk items 1,2,4. High-risk review granted, approved and acknowledged. Advisories: fractional pagination below one, large unpaid scans, same-period tie ordering, order-dependent orphan test.
+- L23. T9 cron: initial daily catch-up altered mid-month signup billing. Independent verifier reproduced the policy regression. Corrected to monthly UTC 03:00 on day one plus business-day guard; recheck confirmed no March charge for March 15 signup and April charge on April 1. Three initial cron tests plus month-policy test passed; 37 total API tests, typecheck and lint passed. No unique constraint or external DB mutation. Risk items 1,2,4; live concurrency and production cutover still pending.
