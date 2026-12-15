@@ -5,8 +5,13 @@
 Install with `npm ci` including development dependencies for Prisma generation.
 Set server-only `JWT_SECRET` (a high-entropy secret), `DATABASE_URL` (direct)
 and `DATABASE_URL_POOLED` (application pool). Never expose these through
-`NEXT_PUBLIC_*`. The local database must already have the schema and a test
-account with a bcrypt password. Do not apply the baseline to an existing database.
+`NEXT_PUBLIC_*`. Apply migrations to a new, empty database. Then set
+`GRIDSHIFT_ADMIN_EMAIL` and `GRIDSHIFT_ADMIN_NAME` locally and run
+`npm run admin:create`; enter a unique password of at least 12 characters at
+the hidden terminal prompt. This one-time command refuses to run when any user
+already exists. It requires the direct `DATABASE_URL`, never a production
+seed or a browser-accessible registration route. Do not apply the baseline to
+an existing database.
 
 `POST /api/auth/login` accepts JSON with `email` and `password`. A successful
 response (201) contains the user profile and a one-day bearer token. Invalid
@@ -29,25 +34,24 @@ application requests. Build with development dependencies so `prisma generate`
 can run; do not use production-only `npm ci --omit=dev` with the current
 `postinstall` script.
 
-Before any cutover, back up the existing PostgreSQL database and restore it
-into an isolated database. Compare its actual tables, enum, defaults, indexes,
-foreign keys, sequences and rows with the Prisma schema. The committed
-`0_init` migration is for an **empty database**; never apply it directly to
-the existing database. Baseline the restored existing schema only after
-comparison, then test any required additive migrations on that copy. Inspect
-and reconcile duplicate monthly charges before adding a uniqueness constraint.
-The current application enforces idempotency only through the cron's
-transaction-scoped table lock and existing-record check.
+The agreed cutover uses a **new, empty Prisma Postgres database**. Do not
+connect the committed `0_init` migration to the existing Railway database;
+apply it only to the new database. Do not export, restore or migrate Railway
+records. Existing accounts, clients, appointments and payment history will not
+be available in the new system. Create the first administrator securely before
+use with `npm run admin:create`, then enter the small client catalog manually.
+Run the command in a secure terminal with the new database's direct URL; do
+not put the administrator password in a command argument or environment file.
+Do not use the development seed on a production database.
 
-Compare old and new HTTP responses and database effects against the isolated
-copy. Test real PostgreSQL concurrency separately from PGlite. Configure the
+Test migrations, login, client entry, billing and real PostgreSQL concurrency
+against an isolated fresh database, separately from PGlite. Configure the
 Vercel project root as `frontnend/`, test a preview deployment and its Cron
 authorization, then disable the Nest scheduler **before** enabling Vercel Cron.
 Never let both schedulers bill the same month. Switch traffic only after the
-preview, data checks and a documented rollback point pass. Keep the old
-database backup and deployment available until the new system is observed
-through a complete billing cycle. No deployment or data migration is implied
-by this branch.
+preview and data checks pass. Leave the existing Railway installation untouched
+until the new system is verified; it remains the rollback option while it is
+available. No deployment or database mutation is implied by this branch.
 
 ## Getting Started
 
