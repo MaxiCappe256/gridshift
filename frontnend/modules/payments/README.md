@@ -1,0 +1,11 @@
+# Payments API
+
+Both endpoints require a signed JWT for an active administrator, including the formerly unguarded legacy payment endpoints. Responses use `Cache-Control: no-store`.
+
+- `GET /api/payments/dashboard/debts?page=1&limit=10&term=` returns `totalAmount`, `totalDebtors`, `debtorsDetail`, `totalPages`, and `currentPage`. Global totals include all unpaid payments, regardless of the optional case-insensitive name/surname filter. Only detail rows and page count are filtered. Rows are ordered by year and month descending. Pagination retains legacy numeric normalization, default limit 10 and maximum limit 100; no-match results have at least one page. Base `amount` remains a two-decimal string; `amountWithInterest` and `totalAmount` are numbers. Embedded clients retain their stored fields; internal `clientId` is not exposed. Unlinked unpaid payments remain in global totals and unfiltered details, with `client: null`.
+- `PATCH /api/payments/:id/pay` atomically changes an unpaid UUID payment to paid, records the winning timestamp and returns stored payment fields (no client relation/FK). Base amounts and unrelated payments are unchanged. Missing payments return 404 `Payment not found`; already-paid payments return 400 `Payments is true`; malformed UUIDs return 400.
+
+`BUSINESS_TIME_ZONE` defaults to `America/Argentina/Buenos_Aires`. Invalid configured zones fail closed instead of using the host timezone. `calendar.ts` exports `businessDate(now?, timeZone?)` for shared billing calendar boundaries and `calculateCurrentAmount(baseAmount, now?)` for current surcharges: unchanged through day 15, individually rounded 10% on days 16–21, and individually rounded 15% from day 22. This follows the current business day, not the payment's original month. Reading the dashboard never persists surcharges. Cron is implemented separately.
+
+Run `node --conditions=react-server --import tsx tests/payments.test.ts` against the isolated local PostgreSQL-compatible database.
+The PGlite test adapter uses one pooled connection because its PostgreSQL wire emulator shares a single database session. Concurrent handler tests prove duplicate settlement rejection and timestamp preservation under this serialized adapter; independent multi-session PostgreSQL contention verification remains an integration check.

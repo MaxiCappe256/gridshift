@@ -3,6 +3,8 @@ import { PGLiteSocketServer } from "@electric-sql/pglite-socket";
 import { readdir, readFile } from "node:fs/promises";
 import { after, before } from "node:test";
 import { getDb } from "@/lib/prisma";
+import { PrismaPg } from "@prisma/adapter-pg";
+import { PrismaClient } from "@/generated/prisma/client";
 
 // Each test file runs in its own process. Never fall back to ambient URLs.
 export function setupTestDatabase(seed: () => Promise<void>) {
@@ -19,6 +21,9 @@ export function setupTestDatabase(seed: () => Promise<void>) {
     }
     await server.start();
     process.env.DATABASE_URL_POOLED = "postgresql://postgres@" + server.getServerConn() + "/postgres";
+    // PGlite multiplexes requests onto a single PostgreSQL session.
+    const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL_POOLED, max: 1 });
+    Object.assign(globalThis, { gridshiftDb: new PrismaClient({ adapter }) });
     await seed();
   });
 

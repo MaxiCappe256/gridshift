@@ -18,7 +18,7 @@ Runners: existing backend Jest/Supertest, then Next.js typecheck, lint, build an
 - T4 S3 | inline, shared auth prerequisite | 78f7cfb, 6 auth tests and independent verification passed | Auth, role checks, errors and validation.
 - T5 S4 | parallel unit, plans surface | 6770d18 approved | Plans and price propagation.
 - T6 S4 | parallel unit, clients surface | d282218 approved | Clients and debts.
-- T7 S5 | parallel unit, appointments surface | verified, review pending | Weekly groups.
+- T7 S5 | parallel unit, appointments surface | 09c64c1 + d79c7a2 reviewed and approved | Weekly groups.
 - T8 S6 | parallel unit, payments surface | verified, commit pending | Dashboard and settlement.
 - T9 S6 | inline, depends on payments | pending | Secure scheduled billing.
 - T10 S7 | inline, shared integration | pending | Connect web client.
@@ -46,3 +46,4 @@ Runners: existing backend Jest/Supertest, then Next.js typecheck, lint, build an
 - L18. T6 verification complete: 6 client cases and independent probes passed. Membership unlink and cascade rollback tested in isolation. Risk: item 1.
 - L19. 2026-12-15: "1". T6 d282218, 310 changes (1590 cumulative), high data risk. Review granted, approved and acknowledged. Non-blocking advisories: concurrent delete during update may yield 500 instead of 404; make linked-deletion test self-contained. Starting T7 and T8.
 - L20. T7/T8 RED missing routes, GREEN 7 tests each. API 33/33, schema, typecheck, lint and independent checks passed, parent rechecked appointments. Independent probes verified rollback, revoked access and same-month debt identity. T7 risk 1,4 schedule writes serialized. T8 risk 1,2,4: protected settlement. PGlite tests use one connection due to multiplexing limits, not real multi-session proof. Business clock defaults to America/Argentina/Buenos_Aires, configurable via BUSINESS_TIME_ZONE.
+- L21. T7 review identified zero/blank member IDs silently bypassing membership changes. RED reproduced 200 instead of 400; d79c7a2 rejects invalid IDs and proves no partial move. Targeted validation approved and acknowledged. T8 API suite 33/33, typecheck, lint and independent verification passed; no production data used.
