@@ -140,6 +140,13 @@ test("invalid inputs and missing IDs are rejected without writes", async () => {
     assert.equal((await PATCH(request("PATCH", body), context())).status, 400);
     assert.deepEqual(await snapshot(), before);
   }
+  for (const field of ["addClientId", "removeClientId"]) {
+    for (const value of [0, "0", "", "  "]) {
+      const response = await PATCH(request("PATCH", { hour: "23:41", [field]: value }), context());
+      assert.equal(response.status, 400);
+      assert.deepEqual(await snapshot(), before);
+    }
+  }
   for (const handler of [detail, PATCH, DELETE]) {
     assert.equal((await handler(request("PATCH", {}), { params: Promise.resolve({ id: "bad" }) })).status, 400);
     await rejected(await handler(request("PATCH", {}), context(99999)), 404,

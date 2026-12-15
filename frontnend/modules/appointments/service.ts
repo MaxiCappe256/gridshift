@@ -11,8 +11,10 @@ const hour = z.string({ error: "La hora debe ser texto en formato HH:MM (Horas:M
   .regex(/^(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/, "La hora debe tener formato HH:MM o HH:MM:SS");
 const integer = z.number({ error: "El clienteId debe ser un numero" })
   .int().min(-2147483648).max(2147483647);
-const memberId = z.preprocess(value => typeof value === "string" ? Number(value) : value,
-  integer.nullable().optional());
+const memberId = z.preprocess(
+  value => typeof value === "string" && value.trim() ? Number(value) : value,
+  integer.positive().nullable().optional(),
+);
 export const createAppointmentSchema = z.object({ day, hour, clientId: integer });
 export const updateAppointmentSchema = z.object({
   day: day.nullable().optional(), hour: hour.nullable().optional(),
