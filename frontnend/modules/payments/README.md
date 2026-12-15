@@ -11,13 +11,14 @@ Run `node --conditions=react-server --import tsx tests/payments.test.ts` against
 The PGlite test adapter uses one pooled connection because its PostgreSQL wire emulator shares a single database session. Concurrent handler tests prove duplicate settlement rejection and timestamp preservation under this serialized adapter; independent multi-session PostgreSQL contention verification remains an integration check.
 # Scheduled monthly debts
 
-Vercel invokes `GET /api/cron/monthly-debts` on the first of each month at
-03:00 UTC, approximately midnight in the default Argentina business timezone.
-The handler also checks that it is day one in the configured business timezone.
+Vercel invokes `GET /api/cron/monthly-debts` daily at 03:00 UTC.
+The handler creates debts only when it is day one in the configured business
+timezone. This covers timezones where UTC day one precedes the local day one
+without billing clients who sign up later in the month.
 Set `CRON_SECRET` in
 Vercel; the handler requires its bearer header. The job checks the current
-business month and creates only missing client charges. Rerunning on the first
-day is safe; a failed invocation is not retried by Vercel automatically.
+business month and creates only missing client charges. Repeated first-day
+invocations are safe; a failed invocation is not retried by Vercel automatically.
 
 Existing duplicate client/month/year charges produce 409 and **no writes**.
 Reconcile such records on a backed-up database before enforcing a unique
