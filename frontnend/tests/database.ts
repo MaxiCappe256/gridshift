@@ -29,4 +29,6 @@ export function setupTestDatabase(seed: () => Promise<void>) {
     }
     await database.close();
   });
+
+  return database;
 }
