@@ -20,8 +20,8 @@ Runners: existing backend Jest/Supertest, then Next.js typecheck, lint, build an
 - T6 S4 | parallel unit, clients surface | d282218 approved | Clients and debts.
 - T7 S5 | parallel unit, appointments surface | 09c64c1 + d79c7a2 reviewed and approved | Weekly groups.
 - T8 S6 | parallel unit, payments surface | d4e1cfa reviewed and approved | Dashboard and settlement.
-- T9 S6 | inline, depends on payments | 37 API tests passed; review pending | Secure scheduled billing.
-- T10 S7 | inline, shared integration | pending | Connect web client.
+- T9 S6 | inline, depends on payments | fa678d3 + 20b1299 reviewed and approved | Secure scheduled billing.
+- T10 S7 | inline, shared integration | 37 API tests and Next build passed; commit pending | Connect web client.
 - T11 S2–S7 | inline integration, independent high-risk verification | pending | Compare behavior, check build, then remove legacy runtime.
 - T12 S7 | inline, documentation | pending | Document deployment, recovery, preview and cutover gates.
 
@@ -49,3 +49,4 @@ Runners: existing backend Jest/Supertest, then Next.js typecheck, lint, build an
 - L21. T7 review identified zero/blank member IDs silently bypassing membership changes. RED reproduced 200 instead of 400; d79c7a2 rejects invalid IDs and proves no partial move. Targeted validation approved and acknowledged. T8 API suite 33/33, typecheck, lint and independent verification passed; no production data used.
 - L22. d4e1cfa moved protected dashboard/settlement to Next.js; 33 API tests, typecheck and lint passed; risk items 1,2,4. High-risk review granted, approved and acknowledged. Advisories: fractional pagination below one, large unpaid scans, same-period tie ordering, order-dependent orphan test.
 - L23. T9 cron: initial daily catch-up altered mid-month signup billing. Independent verifier reproduced the policy regression. Corrected to monthly UTC 03:00 on day one plus business-day guard; recheck confirmed no March charge for March 15 signup and April charge on April 1. Three initial cron tests plus month-policy test passed; 37 total API tests, typecheck and lint passed. No unique constraint or external DB mutation. Risk items 1,2,4; live concurrency and production cutover still pending.
+- L24. T9 review found that a monthly UTC schedule misses the first local day in western business timezones. Corrected schedule to daily UTC 03:00 while preserving the first-local-day guard; targeted validation approved and acknowledged. T10 moved Axios to same-origin /api and removed obsolete URL debug output; 37 API tests, typecheck, lint and Next build passed. Risk: none for T10.

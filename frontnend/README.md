@@ -12,8 +12,8 @@ account with a bcrypt password. Do not apply the baseline to an existing databas
 response (201) contains the user profile and a one-day bearer token. Invalid
 input returns 400; rejected credentials and inactive accounts return 401.
 Administrative handlers must use `withAdmin` to check the current account
-and roles, not trust a role stored by the browser. The existing Axios client
-still targets the legacy API until integration.
+and roles, not trust a role stored by the browser. The Axios client sends
+requests to the same-origin `/api` routes; `NEXT_PUBLIC_API_URL` is unused.
 
 Run `npm run test:api` for route tests using a temporary in-memory PostgreSQL
 instance on loopback. Run `npm run test:db` to check migrations separately.
