@@ -40,6 +40,9 @@ function readHiddenPassword(): Promise<string> {
 }
 
 async function main() {
+  if (process.argv.length > 2) {
+    throw new Error("Unsupported arguments: admin:create accepts no options or values");
+  }
   const email = process.env.GRIDSHIFT_ADMIN_EMAIL;
   const fullName = process.env.GRIDSHIFT_ADMIN_NAME;
   if (!email || !fullName) {

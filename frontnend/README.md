@@ -8,10 +8,10 @@ and `DATABASE_URL_POOLED` (application pool). Never expose these through
 `NEXT_PUBLIC_*`. Apply migrations to a new, empty database. Then set
 `GRIDSHIFT_ADMIN_EMAIL` and `GRIDSHIFT_ADMIN_NAME` locally and run
 `npm run admin:create`; enter a unique password of at least 12 characters at
-the hidden terminal prompt. This one-time command refuses to run when any user
-already exists. It requires the direct `DATABASE_URL`, never a production
-seed or a browser-accessible registration route. Do not apply the baseline to
-an existing database.
+the hidden terminal prompt. The command accepts no additional arguments and
+refuses to run when any user already exists. It requires the direct
+`DATABASE_URL`, never a production seed or browser-accessible registration
+route. Do not apply the baseline to an existing database.
 
 `POST /api/auth/login` accepts JSON with `email` and `password`. A successful
 response (201) contains the user profile and a one-day bearer token. Invalid
