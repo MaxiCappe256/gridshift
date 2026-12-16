@@ -1,2 +1,5 @@
 .atl
 .gemini
+.vercel
+.env*
+.codegraph/
