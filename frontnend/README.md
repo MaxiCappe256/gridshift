@@ -25,6 +25,15 @@ Run `npm run test:api` for route tests using a temporary in-memory PostgreSQL
 instance on loopback. Run `npm run test:db` to check migrations separately.
 Neither requires a deployed database or real credentials.
 
+For a one-time real PostgreSQL integration check, provision a disposable local
+PostgreSQL 17 database named `gridshift_t11` on `127.0.0.1`, set its direct
+`DATABASE_URL`, apply `npx prisma migrate deploy`, then run
+`npm run test:postgres`. The test refuses other hosts or database names and
+requires an empty migrated database. It exercises concurrent administrator
+bootstrap, login, client and appointment creation, concurrent monthly billing,
+and payment settlement. Discard the test database afterward; never point this
+command at production or Railway.
+
 ## Deployment and data cutover
 
 This branch is not a production migration. Provision Prisma Postgres through

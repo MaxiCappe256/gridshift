@@ -6,6 +6,7 @@
     "postinstall": "prisma generate",
     "test:db": "node --test tests/schema.test.mjs",
     "test:api": "node --conditions=react-server --import tsx --test tests/*.test.ts",
+    "test:postgres": "node --conditions=react-server --import tsx --test tests/real-postgres.integration.ts",
     "admin:create": "node --conditions=react-server --import tsx scripts/create-admin.ts",
     "dev": "next dev",
     "build": "next build",
