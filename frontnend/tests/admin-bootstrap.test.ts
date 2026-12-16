@@ -10,11 +10,12 @@ setupTestDatabase(async () => {});
 const input = {
   email: "owner@example.org",
   fullName: "Test Owner",
-  password: "long-test-password",
+  password: "é".repeat(36), // 72 UTF-8 bytes.
 };
 
 test("bootstrap rejects invalid credentials without writing a user", async () => {
-  for (const change of [{ email: "not-an-email" }, { password: "short" }]) {
+  for (const change of [{ email: "not-an-email" }, { password: "short" },
+    { password: "a".repeat(73) }, { password: "é".repeat(37) }]) {
     await assert.rejects(createInitialAdmin({ ...input, ...change }));
     assert.equal(await getDb().user.count(), 0);
   }
@@ -32,6 +33,9 @@ test("bootstrap creates one administrator with a bcrypt password in an empty dat
 });
 
 test("bootstrap rejects a second account without changing existing data", async () => {
+  await getDb().user.create({
+    data: { email: "existing@example.org", fullName: "Existing User", password: "test-hash" },
+  });
   const before = await getDb().user.findMany();
   await assert.rejects(createInitialAdmin({ ...input, email: "other@example.org" }),
     /empty user table/);

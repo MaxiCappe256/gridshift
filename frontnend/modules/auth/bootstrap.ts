@@ -6,7 +6,10 @@ import { getDb } from "@/lib/prisma";
 const initialAdminSchema = z.object({
   email: z.email(),
   fullName: z.string().trim().min(1),
-  password: z.string().min(12),
+  password: z.string().min(12).refine(
+    (value) => Buffer.byteLength(value, "utf8") <= 72,
+    { error: "password must be at most 72 UTF-8 bytes" },
+  ),
 });
 
 export async function createInitialAdmin(input: unknown) {

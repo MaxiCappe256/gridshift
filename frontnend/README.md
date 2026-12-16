@@ -7,9 +7,10 @@ Set server-only `JWT_SECRET` (a high-entropy secret), `DATABASE_URL` (direct)
 and `DATABASE_URL_POOLED` (application pool). Never expose these through
 `NEXT_PUBLIC_*`. Apply migrations to a new, empty database. Then set
 `GRIDSHIFT_ADMIN_EMAIL` and `GRIDSHIFT_ADMIN_NAME` locally and run
-`npm run admin:create`; enter a unique password of at least 12 characters at
-the hidden terminal prompt. The command accepts no additional arguments and
-refuses to run when any user already exists. It requires the direct
+`npm run admin:create`; enter a unique password with at least 12 characters
+and at most 72 UTF-8 bytes at the hidden terminal prompt. The command accepts
+no additional arguments and refuses to run when any user already exists. It
+requires the direct
 `DATABASE_URL`, never a production seed or browser-accessible registration
 route. Do not apply the baseline to an existing database.
 
