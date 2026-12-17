@@ -13,7 +13,7 @@ export function debtQuery(url: string) {
   });
 }
 
-// TypeORM exposes DECIMAL(10,2) as a string and hides the unmapped FK column.
+// Preserve the existing HTTP contract: decimal amounts are strings and the client FK is omitted.
 function serializePayment({ id, month, year, amount, isPaid, paymentDate }: Payment) {
   return { id, month, year, amount: amount.toFixed(2), isPaid, paymentDate };
 }

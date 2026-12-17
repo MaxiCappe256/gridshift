@@ -36,8 +36,11 @@ command at production or Railway.
 
 ## Deployment and data cutover
 
-This branch is not a production migration. Provision Prisma Postgres through
-Vercel and attach it to the Next.js project rooted at `frontnend/`. Keep
+This branch has been tested with a separate Prisma Postgres Preview database;
+it does not change Production. The local NestJS source has been retired, but
+the existing Railway deployment remains live as a rollback option. Attach a
+separate production Prisma Postgres database to the Next.js project rooted at
+`frontnend/` only during the authorized cutover. Keep
 `JWT_SECRET`, `CRON_SECRET`, `DATABASE_URL` and `DATABASE_URL_POOLED`
 server-only. Use the direct database URL for migrations and the pooled URL for
 application requests. Build with development dependencies so `prisma generate`
@@ -61,7 +64,7 @@ authorization, then disable the Nest scheduler **before** enabling Vercel Cron.
 Never let both schedulers bill the same month. Switch traffic only after the
 preview and data checks pass. Leave the existing Railway installation untouched
 until the new system is verified; it remains the rollback option while it is
-available. No deployment or database mutation is implied by this branch.
+available. Local source removal does not stop the deployed Railway scheduler.
 
 ## Getting Started
 
