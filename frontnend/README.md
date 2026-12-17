@@ -36,35 +36,57 @@ command at production or Railway.
 
 ## Deployment and data cutover
 
-This branch has been tested with a separate Prisma Postgres Preview database;
-it does not change Production. The local NestJS source has been retired, but
-the existing Railway deployment remains live as a rollback option. Attach a
-separate production Prisma Postgres database to the Next.js project rooted at
-`frontnend/` only during the authorized cutover. Keep
-`JWT_SECRET`, `CRON_SECRET`, `DATABASE_URL` and `DATABASE_URL_POOLED`
-server-only. Use the direct database URL for migrations and the pooled URL for
-application requests. Build with development dependencies so `prisma generate`
-can run; do not use production-only `npm ci --omit=dev` with the current
-`postinstall` script.
+**Current state:** the isolated PostgreSQL tests and Vercel Preview login,
+client, appointment, billing and settlement flows passed. Preview uses its own
+Prisma Postgres database. The local NestJS source is retired, but the deployed
+Railway service was not changed. Production has not been configured or cut over.
+The following steps require separate authorization for Production; do not run
+them as part of local validation.
 
-The agreed cutover uses a **new, empty Prisma Postgres database**. Do not
-connect the committed `0_init` migration to the existing Railway database;
-apply it only to the new database. Do not export, restore or migrate Railway
-records. Existing accounts, clients, appointments and payment history will not
-be available in the new system. Create the first administrator securely before
-use with `npm run admin:create`, then enter the small client catalog manually.
-Run the command in a secure terminal with the new database's direct URL; do
-not put the administrator password in a command argument or environment file.
-Do not use the development seed on a production database.
-
-Test migrations, login, client entry, billing and real PostgreSQL concurrency
-against an isolated fresh database, separately from PGlite. Configure the
-Vercel project root as `frontnend/`, test a preview deployment and its Cron
-authorization, then disable the Nest scheduler **before** enabling Vercel Cron.
-Never let both schedulers bill the same month. Switch traffic only after the
-preview and data checks pass. Leave the existing Railway installation untouched
-until the new system is verified; it remains the rollback option while it is
-available. Local source removal does not stop the deployed Railway scheduler.
+1. **Prepare an isolated Production database.** Keep the Vercel project root at
+   `frontnend/`. Provision a new, empty Prisma Postgres database for Production,
+   separate from Preview, and verify the environment scopes and database identity
+   before any migration. Keep `JWT_SECRET`, `CRON_SECRET`, `DATABASE_URL` and
+   `DATABASE_URL_POOLED` server-only. Generate a new Production `JWT_SECRET`;
+   leave `CRON_SECRET` unset until the scheduler gate below. Use the direct
+   database URL for migrations and the pooled URL for application requests.
+   Build with development dependencies so `prisma generate` can run; do not use
+   production-only `npm ci --omit=dev` with the current `postinstall` script.
+2. **Initialize, without importing Railway data.** Apply the committed `0_init`
+   and `1_default_plans` migrations only to the new Production database and
+   verify their success and the default plans. Never point migrations at the
+   Railway or Preview database. Run `npm run admin:create` interactively in a
+   secure terminal using the new database's direct URL and the intended
+   administrator email and name. The command refuses a nonempty user table;
+   do not use the development seed, pass the password as an argument, or store
+   it in an environment file or transcript.
+3. **Validate the release and then Production.** Recheck login, client,
+   appointment, debt and settlement flows on Preview before promotion. After
+   deploying to Production, confirm the deployment uses the intended database
+   and same-origin `/api`; smoke-test login and the required screens before
+   entering real client data. Re-enter the small client catalog and required
+   appointments manually; check plan prices before creating real debts. The
+   old accounts, IDs, password hashes, appointments and payment history are not
+   transferred. Do not claim that historical payments are preserved.
+4. **Cut over the scheduler separately.** `vercel.json` requests `/api/cron/monthly-debts`
+   daily at `0 3 * * *` (03:00 UTC); the handler creates debts only on the first
+   day in `BUSINESS_TIME_ZONE` (default `America/Argentina/Buenos_Aires`).
+   Vercel Cron runs on Production, not Preview.
+   Without `CRON_SECRET`, this route returns 401 and writes nothing. Confirm the
+   deployed Railway Nest scheduler is stopped before setting Production
+   `CRON_SECRET`; changing that variable requires a new deployment for Cron to
+   use it. Verify the authenticated route and first-day/idempotency behavior
+   before relying on automated billing. If Railway cannot be stopped or its
+   state cannot be confirmed, keep Vercel billing disabled: two schedulers must
+   never bill the same month.
+5. **Rollback is not data recovery.** Keep the prior Vercel deployment and
+   Railway service available until Production is verified, if they remain
+   accessible. Before reverting, confirm which deployment and scheduler will
+   actually run; an older deployment may still carry its original Cron secret.
+   Ensure only one scheduler can bill. Reverting traffic does not synchronize
+   records created in the new Prisma Postgres database. With no Railway backup
+   or data import, manually entered records and new payments require separate
+   reconciliation; do not describe rollback as lossless.
 
 ## Getting Started
 
