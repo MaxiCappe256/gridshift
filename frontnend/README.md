@@ -38,24 +38,28 @@ command at production or Railway.
 
 **Current state:** the isolated PostgreSQL tests and Vercel Preview login,
 client, appointment, billing and settlement flows passed. Preview uses its own
-Prisma Postgres database. The local NestJS source is retired, but the deployed
-Railway service was not changed. Production has not been configured or cut over.
-The following steps require separate authorization for Production; do not run
-them as part of local validation.
+Prisma Postgres database. A separate Production Prisma Postgres Free resource
+has been connected only to Production; `0_init` and `1_default_plans` were
+applied, and Production has a new `JWT_SECRET`. No Production administrator has
+been created, `CRON_SECRET` remains unset, and the application has not been
+deployed or cut over. The local NestJS source is retired, but the deployed
+Railway service was not changed. The remaining steps require separate
+authorization; do not run them as part of local validation.
 
-1. **Prepare an isolated Production database.** Keep the Vercel project root at
-   `frontnend/`. Provision a new, empty Prisma Postgres database for Production,
-   separate from Preview, and verify the environment scopes and database identity
-   before any migration. Keep `JWT_SECRET`, `CRON_SECRET`, `DATABASE_URL` and
-   `DATABASE_URL_POOLED` server-only. Generate a new Production `JWT_SECRET`;
-   leave `CRON_SECRET` unset until the scheduler gate below. Use the direct
-   database URL for migrations and the pooled URL for application requests.
+1. **Prepare an isolated Production database (completed).** Keep the Vercel
+   project root at `frontnend/`. The new Prisma Postgres database is separate
+   from Preview and its variables are scoped to Production. Keep `JWT_SECRET`,
+   `CRON_SECRET`, `DATABASE_URL` and `DATABASE_URL_POOLED` server-only. A new
+   Production `JWT_SECRET` is configured; leave `CRON_SECRET` unset until the
+   scheduler gate below. Use the direct database URL for migrations and the
+   pooled URL for application requests.
    Build with development dependencies so `prisma generate` can run; do not use
    production-only `npm ci --omit=dev` with the current `postinstall` script.
-2. **Initialize, without importing Railway data.** Apply the committed `0_init`
-   and `1_default_plans` migrations only to the new Production database and
-   verify their success and the default plans. Never point migrations at the
-   Railway or Preview database. Run `npm run admin:create` interactively in a
+2. **Initialize, without importing Railway data (partially completed).** The
+   committed `0_init` and `1_default_plans` migrations were applied only to the
+   new Production database; migration status is current and two default plans
+   were verified. No Railway records were imported. Never point migrations at
+   the Railway or Preview database. Run `npm run admin:create` interactively in a
    secure terminal using the new database's direct URL and the intended
    administrator email and name. The command refuses a nonempty user table;
    do not use the development seed, pass the password as an argument, or store
