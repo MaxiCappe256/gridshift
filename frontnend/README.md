@@ -76,9 +76,10 @@ changed. Cron enablement and Railway retirement require separate authorization.
    relying on them with real data. Confirm the intended database and same-origin
    `/api` throughout.
    Re-enter the small client catalog and required appointments manually; check
-   plan prices before creating real debts. The old accounts, IDs, password
-   hashes, appointments and payment history are not transferred. Do not claim
-   that historical payments are preserved.
+   plan prices before creating real debts. The initial Production prices were
+   confirmed as 25000 for `basico` and 50000 for `pro`. The old accounts, IDs,
+   password hashes, appointments and payment history are not transferred. Do
+   not claim that historical payments are preserved.
 4. **Cut over the scheduler separately.** `vercel.json` requests `/api/cron/monthly-debts`
    daily at `0 3 * * *` (03:00 UTC); the handler creates debts only on the first
    day in `BUSINESS_TIME_ZONE` (default `America/Argentina/Buenos_Aires`).
