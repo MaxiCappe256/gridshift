@@ -44,8 +44,9 @@ applied, and Production has a new `JWT_SECRET`. One active Production
 administrator was created interactively and verified. `CRON_SECRET` remains
 unset. Deployment `dpl_L6Bs8bF5eoqVxWeirA21gm1zHFqV` is Ready and aliased to
 `https://aphild.vercel.app`; an authenticated Production application smoke test
-passed for administrator login, the debt dashboard and the empty client list.
-Appointment and settlement flows have not yet been exercised in Production.
+passed for administrator login, the debt dashboard, the empty client list and
+the empty appointment agenda. Appointment changes and settlement have not yet
+been exercised in Production.
 The local NestJS source is retired, but the deployed Railway service was not
 changed. Cron enablement and Railway retirement require separate authorization.
 
@@ -70,9 +71,10 @@ changed. Cron enablement and Railway retirement require separate authorization.
 3. **Validate the release and then Production (partially verified).** Preview
    login, client, appointment, debt and settlement flows were validated before
    promotion. Production administrator login returned HTTP 201 and the debt
-   dashboard and empty client-list APIs returned HTTP 200 on the new deployment.
-   Verify appointment and settlement screens before relying on them with real
-   data. Confirm the intended database and same-origin `/api` throughout.
+   dashboard, empty client-list and empty appointment-agenda APIs returned HTTP
+   200 on the new deployment. Verify appointment changes and settlement before
+   relying on them with real data. Confirm the intended database and same-origin
+   `/api` throughout.
    Re-enter the small client catalog and required appointments manually; check
    plan prices before creating real debts. The old accounts, IDs, password
    hashes, appointments and payment history are not transferred. Do not claim
