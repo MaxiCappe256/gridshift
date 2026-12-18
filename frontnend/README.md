@@ -40,11 +40,12 @@ command at production or Railway.
 client, appointment, billing and settlement flows passed. Preview uses its own
 Prisma Postgres database. A separate Production Prisma Postgres Free resource
 has been connected only to Production; `0_init` and `1_default_plans` were
-applied, and Production has a new `JWT_SECRET`. No Production administrator has
-been created, `CRON_SECRET` remains unset, and the application has not been
-deployed or cut over. The local NestJS source is retired, but the deployed
-Railway service was not changed. The remaining steps require separate
-authorization; do not run them as part of local validation.
+applied, and Production has a new `JWT_SECRET`. One active Production
+administrator was created interactively and verified. `CRON_SECRET` remains
+unset; the application has not been deployed or cut over. The local NestJS
+source is retired, but the deployed Railway service was not changed. The
+remaining steps require separate authorization; do not run them as part of
+local validation.
 
 1. **Prepare an isolated Production database (completed).** Keep the Vercel
    project root at `frontnend/`. The new Prisma Postgres database is separate
@@ -52,18 +53,18 @@ authorization; do not run them as part of local validation.
    `CRON_SECRET`, `DATABASE_URL` and `DATABASE_URL_POOLED` server-only. A new
    Production `JWT_SECRET` is configured; leave `CRON_SECRET` unset until the
    scheduler gate below. Use the direct database URL for migrations and the
-   pooled URL for application requests.
-   Build with development dependencies so `prisma generate` can run; do not use
-   production-only `npm ci --omit=dev` with the current `postinstall` script.
-2. **Initialize, without importing Railway data (partially completed).** The
+   pooled URL for application requests. Build with development dependencies so
+   `prisma generate` can run; do not use production-only `npm ci --omit=dev`
+   with the current `postinstall` script.
+2. **Initialize, without importing Railway data (completed).** The
    committed `0_init` and `1_default_plans` migrations were applied only to the
    new Production database; migration status is current and two default plans
-   were verified. No Railway records were imported. Never point migrations at
-   the Railway or Preview database. Run `npm run admin:create` interactively in a
-   secure terminal using the new database's direct URL and the intended
-   administrator email and name. The command refuses a nonempty user table;
-   do not use the development seed, pass the password as an argument, or store
-   it in an environment file or transcript.
+   were verified. No Railway records were imported. The first administrator was
+   created with `npm run admin:create` and a hidden password prompt; a read-only
+   query confirmed exactly one active administrator. Never point migrations at
+   the Railway or Preview database or run the administrator bootstrap again.
+   Do not use the development seed on Production or store passwords in an
+   argument, environment file or transcript.
 3. **Validate the release and then Production.** Recheck login, client,
    appointment, debt and settlement flows on Preview before promotion. After
    deploying to Production, confirm the deployment uses the intended database
