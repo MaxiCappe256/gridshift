@@ -48,6 +48,8 @@ passed for administrator login, the debt dashboard, client list, client
 creation and the empty appointment agenda. One client was created manually in
 Production and its persistence was verified without reading personal fields.
 Appointment changes and settlement have not yet been exercised in Production.
+The user will enter the remaining real clients after technical cutover work is
+complete; do not create artificial Production records for smoke tests.
 The local NestJS source is retired, but the deployed Railway service was not
 changed. Cron enablement and Railway retirement require separate authorization.
 
@@ -77,8 +79,9 @@ changed. Cron enablement and Railway retirement require separate authorization.
    and a read-only count confirmed one persisted client. Verify appointment
    changes and settlement before relying on them with real data. Confirm the
    intended database and same-origin `/api` throughout. Re-enter the small
-   client catalog and required appointments manually. Check plan prices before
-   creating real debts. The initial Production prices were
+   client catalog and required appointments manually after the technical
+   cutover is complete. Check plan prices before creating real debts. The
+   initial Production prices were
    confirmed as 25000 for `basico` and 50000 for `pro`. The old accounts, IDs,
    password hashes, appointments and payment history are not transferred. Do
    not claim that historical payments are preserved.
