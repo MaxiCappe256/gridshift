@@ -44,9 +44,10 @@ applied, and Production has a new `JWT_SECRET`. One active Production
 administrator was created interactively and verified. `CRON_SECRET` remains
 unset. Deployment `dpl_L6Bs8bF5eoqVxWeirA21gm1zHFqV` is Ready and aliased to
 `https://aphild.vercel.app`; an authenticated Production application smoke test
-is still pending. The local NestJS source is retired, but the deployed Railway
-service was not changed. Cron enablement and Railway retirement require
-separate authorization.
+passed for administrator login and the debt dashboard. Client, appointment and
+settlement flows have not yet been exercised in Production. The local NestJS
+source is retired, but the deployed Railway service was not changed. Cron
+enablement and Railway retirement require separate authorization.
 
 1. **Prepare an isolated Production database (completed).** Keep the Vercel
    project root at `frontnend/`. The new Prisma Postgres database is separate
@@ -66,12 +67,13 @@ separate authorization.
    the Railway or Preview database or run the administrator bootstrap again.
    Do not use the development seed on Production or store passwords in an
    argument, environment file or transcript.
-3. **Validate the release and then Production (smoke test pending).** Preview
+3. **Validate the release and then Production (partially verified).** Preview
    login, client, appointment, debt and settlement flows were validated before
-   promotion. Production deployment is Ready and aliased, but has not yet been
-   verified through an authenticated browser session. Confirm it uses the
-   intended database and same-origin `/api`; smoke-test login and the required
-   screens before entering real client data. Re-enter the small client catalog
+   promotion. Production administrator login returned HTTP 201 and the debt
+   dashboard API returned HTTP 200 on the new deployment. Verify client,
+   appointment and settlement screens before relying on them with real data.
+   Confirm the intended database and same-origin `/api` throughout. Re-enter
+   the small client catalog
    and required appointments manually; check plan prices before creating real
    debts. The
    old accounts, IDs, password hashes, appointments and payment history are not
