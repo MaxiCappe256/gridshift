@@ -42,10 +42,11 @@ Prisma Postgres database. A separate Production Prisma Postgres Free resource
 has been connected only to Production; `0_init` and `1_default_plans` were
 applied, and Production has a new `JWT_SECRET`. One active Production
 administrator was created interactively and verified. `CRON_SECRET` remains
-unset; the application has not been deployed or cut over. The local NestJS
-source is retired, but the deployed Railway service was not changed. The
-remaining steps require separate authorization; do not run them as part of
-local validation.
+unset. Deployment `dpl_L6Bs8bF5eoqVxWeirA21gm1zHFqV` is Ready and aliased to
+`https://aphild.vercel.app`; an authenticated Production application smoke test
+is still pending. The local NestJS source is retired, but the deployed Railway
+service was not changed. Cron enablement and Railway retirement require
+separate authorization.
 
 1. **Prepare an isolated Production database (completed).** Keep the Vercel
    project root at `frontnend/`. The new Prisma Postgres database is separate
@@ -65,12 +66,14 @@ local validation.
    the Railway or Preview database or run the administrator bootstrap again.
    Do not use the development seed on Production or store passwords in an
    argument, environment file or transcript.
-3. **Validate the release and then Production.** Recheck login, client,
-   appointment, debt and settlement flows on Preview before promotion. After
-   deploying to Production, confirm the deployment uses the intended database
-   and same-origin `/api`; smoke-test login and the required screens before
-   entering real client data. Re-enter the small client catalog and required
-   appointments manually; check plan prices before creating real debts. The
+3. **Validate the release and then Production (smoke test pending).** Preview
+   login, client, appointment, debt and settlement flows were validated before
+   promotion. Production deployment is Ready and aliased, but has not yet been
+   verified through an authenticated browser session. Confirm it uses the
+   intended database and same-origin `/api`; smoke-test login and the required
+   screens before entering real client data. Re-enter the small client catalog
+   and required appointments manually; check plan prices before creating real
+   debts. The
    old accounts, IDs, password hashes, appointments and payment history are not
    transferred. Do not claim that historical payments are preserved.
 4. **Cut over the scheduler separately.** `vercel.json` requests `/api/cron/monthly-debts`
