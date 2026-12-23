@@ -14,7 +14,6 @@ export const useLogin = () => {
 
   return useMutation({
     mutationFn: async (data: LoginDto): Promise<LoginResponse> => {
-      console.log("API URL:", process.env.NEXT_PUBLIC_API_URL);
       const res = await api.post("/auth/login", data);
       return res.data;
     },
