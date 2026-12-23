@@ -41,8 +41,8 @@ client, appointment, billing and settlement flows passed. Preview uses its own
 Prisma Postgres database. A separate Production Prisma Postgres Free resource
 has been connected only to Production; `0_init` and `1_default_plans` were
 applied, and Production has a new `JWT_SECRET`. One active Production
-administrator was created interactively and verified. `CRON_SECRET` remains
-unset. Deployment `dpl_L6Bs8bF5eoqVxWeirA21gm1zHFqV` is Ready and aliased to
+administrator was created interactively and verified. `CRON_SECRET` is set and
+the cron route was verified. Deployment `dpl_J2Fc7DyFL8f34CnAJZUvTtHgiq11` is Ready and aliased to
 `https://aphild.vercel.app`; an authenticated Production application smoke test
 passed for administrator login, the debt dashboard, client list, client
 creation and the empty appointment agenda. One client was created manually in
@@ -50,15 +50,16 @@ Production and its persistence was verified without reading personal fields.
 Appointment changes and settlement have not yet been exercised in Production.
 The user will enter the remaining real clients after technical cutover work is
 complete; do not create artificial Production records for smoke tests.
-The local NestJS source is retired, but the deployed Railway service was not
-changed. Cron enablement and Railway retirement require separate authorization.
+The local NestJS source is retired, and the user reports the Railway service is
+offline for non-payment; do not reactivate it. Railway retirement requires
+separate authorization.
 
 1. **Prepare an isolated Production database (completed).** Keep the Vercel
    project root at `frontnend/`. The new Prisma Postgres database is separate
    from Preview and its variables are scoped to Production. Keep `JWT_SECRET`,
    `CRON_SECRET`, `DATABASE_URL` and `DATABASE_URL_POOLED` server-only. A new
-   Production `JWT_SECRET` is configured; leave `CRON_SECRET` unset until the
-   scheduler gate below. Use the direct database URL for migrations and the
+   Production `JWT_SECRET` is configured; `CRON_SECRET` was set at
+   the scheduler step below. Use the direct database URL for migrations and the
    pooled URL for application requests. Build with development dependencies so
    `prisma generate` can run; do not use production-only `npm ci --omit=dev`
    with the current `postinstall` script.
@@ -85,7 +86,7 @@ changed. Cron enablement and Railway retirement require separate authorization.
    confirmed as 25000 for `basico` and 50000 for `pro`. The old accounts, IDs,
    password hashes, appointments and payment history are not transferred. Do
    not claim that historical payments are preserved.
-4. **Cut over the scheduler separately.** `vercel.json` requests `/api/cron/monthly-debts`
+4. **Cut over the scheduler separately (completed).** `vercel.json` requests `/api/cron/monthly-debts`
    daily at `0 3 * * *` (03:00 UTC); the handler creates debts only on the first
    day in `BUSINESS_TIME_ZONE` (default `America/Argentina/Buenos_Aires`).
    Vercel Cron runs on Production, not Preview.

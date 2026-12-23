@@ -12,27 +12,24 @@ the single source of truth for specifications (`## Specs`), work status
   merged. The local NestJS source has been retired; the deployed Railway
   service was not changed.
 - Vercel project: `maximiliano-cappelletti/aphild`, with project root
-  `frontnend/`. Production deployment `dpl_L6Bs8bF5eoqVxWeirA21gm1zHFqV`
+  `frontnend/`. Production deployment `dpl_J2Fc7DyFL8f34CnAJZUvTtHgiq11`
   is Ready at <https://aphild.vercel.app>.
 - Prisma Postgres uses separate Preview and Production Free resources. The two
   Production migrations are current. Administrator login, debt dashboard,
   client creation/list and empty appointment agenda passed Production checks.
   Preview already covered appointment and payment mutations.
-- Production `CRON_SECRET` is **unset**, so the new billing route rejects
-  requests before creating debts. The state of the deployed Railway scheduler
-  is unknown. Do not enable the Vercel Cron until Railway billing is confirmed
-  stopped.
+- Production `CRON_SECRET` is set and Vercel Cron is enabled. The user reports
+  the Railway service is offline for non-payment; do not reactivate it.
 - The user will manually enter the remaining real clients **after** technical
   cutover work is complete. One client was already entered in Production;
   avoid reading or recording personal fields. Do not add test records there.
 
 ## Next action
 
-Wait for the user's Railway scheduler status. If Railway is accessible, ask for
-explicit authorization before any remote inspection or change there. The
+The user enters the remaining clients before 2027-01-01. After that date,
+verify that January 2027 debts were created once per client. See the
 [deployment runbook](../../frontnend/README.md#deployment-and-data-cutover)
-explains the Cron gate and non-lossless rollback. Do not treat a Ready deployment
-as proof that every Production mutation flow passed.
+for the rollback limits.
 
 ## Continue on a notebook
 

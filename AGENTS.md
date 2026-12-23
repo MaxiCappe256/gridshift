@@ -7,8 +7,7 @@ that document current; do not create a second mutable copy of its requirements.
 
 Production and Railway are remote systems. Do not access or change them without
 the user's explicit authorization for the destination, operation and session.
-Keep Production `CRON_SECRET` unset until the old Railway scheduler is confirmed
-stopped. Do not create more real or test Production client records before the
+Production `CRON_SECRET` is set, so do not reactivate the old Railway scheduler. Do not create more real or test Production client records before the
 user says technical cutover work is complete. Do not use `vercel curl`: it
 previously created a persistent deployment-protection bypass secret.
 
